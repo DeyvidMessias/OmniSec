@@ -1,0 +1,27 @@
+# 1. Credenciais e Ambiente (CRÍTICO)
+.env
+.env.*
+!.env.example
+*.local
+
+# 2. Rust / Tauri (sem barra inicial para cobrir subpastas)
+target/
+src-tauri/gen/schemas/
+
+# 3. Node / Vite / Frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# 4. Logs e Diagnósticos
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 5. Editor e Sistema Operacional
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
