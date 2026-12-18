@@ -6,6 +6,7 @@
 mod commands;
 
 use commands::*;
+use commands::openrouter::ModelCatalogCache;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -14,11 +15,13 @@ pub fn run() {
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .manage(ModelCatalogCache::default())
         .invoke_handler(tauri::generate_handler![
             // Comando de exemplo (legacy)
             execute_pipeline,
             // OpenRouter API
             chat_completion,
+            fetch_openrouter_models,
             // Operações de arquivo seguras
             read_context,
             save_context,

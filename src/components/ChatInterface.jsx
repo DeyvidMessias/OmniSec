@@ -30,7 +30,7 @@ export default function ChatInterface() {
     regenerate,
   } = useChat();
 
-  const { models, context, loadingContext, refreshContext } = useOpenRouter();
+  const { models, context, loadingContext, refreshContext, loadingModels, modelsError, refreshModels } = useOpenRouter();
   const [showSettings, setShowSettings] = useState(false);
   const [showContext, setShowContext] = useState(false);
   const [showPipeline, setShowPipeline] = useState(false);
@@ -115,6 +115,8 @@ export default function ChatInterface() {
             models={models}
             selectedModel={currentModel}
             onSelect={setCurrentModel}
+            onRefresh={refreshModels}
+            loadingModels={loadingModels}
             disabled={isLoading}
           />
         </div>
@@ -226,7 +228,7 @@ export default function ChatInterface() {
       )}
 
       {showPipeline && (
-        <PipelinePanel onClose={() => setShowPipeline(false)} t={t} contexto={context} />
+        <PipelinePanel onClose={() => setShowPipeline(false)} t={t} contexto={context} models={models} onRefreshModels={refreshModels} />
       )}
 
       <div className="messages-area" role="log" aria-live="polite">
@@ -313,6 +315,7 @@ export default function ChatInterface() {
         onClose={() => setShowSettings(false)}
         currentModel={currentModel}
         onModelChange={setCurrentModel}
+        models={models}
       />
     </div>
   );

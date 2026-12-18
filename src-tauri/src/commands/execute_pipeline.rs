@@ -21,6 +21,7 @@ pub struct StepResult {
     pub status: String, // "success" | "failed" | "stopped"
     pub output: Option<String>,
     pub error: Option<String>,
+    pub model_used: Option<String>,
 }
 
 // ---------------------------------------------------------------------------
@@ -54,6 +55,7 @@ pub async fn execute_pipeline(
     pipeline_json: String,
     user_input: String,
     contexto: Option<String>,
+    state: tauri::State<'_, crate::commands::openrouter::ModelCatalogCache>,
 ) -> Result<PipelineExecutionResult, String> {
     // 1. Parse pipeline definition
     let pipeline: PipelineDefinition = serde_json::from_str(&pipeline_json)
@@ -85,7 +87,7 @@ pub async fn execute_pipeline(
     let mut steps: Vec<StepResult> = Vec::new();
 
     for node in &pipeline.nodes {
-        let step = run_node(&client, &pipeline, node, &mut context).await?;
+        let step = run_node(&client, &pipeline, node, &mut context, &state).await?;
         let should_stop = step.status == "failed"
             && node.on_fail.as_deref() == Some("stop");
         steps.push(step);
@@ -114,9 +116,17 @@ async fn run_node(
     pipeline: &PipelineDefinition,
     node: &NodeDefinition,
     context: &mut HashMap<String, String>,
+    catalog: &tauri::State<'_, crate::commands::openrouter::ModelCatalogCache>,
 ) -> Result<StepResult, String> {
     let max_retries = node.max_retries.unwrap_or(pipeline.max_retries) as usize;
     let on_fail = node.on_fail.as_deref().unwrap_or("stop");
+
+    // Resolve modelo: "auto:free" → primeiro gratuito do catálogo
+    let resolved_model = if node.model == "auto:free" {
+        catalog.first_free_or_fallback()
+    } else {
+        node.model.clone()
+    };
 
     let mut current_prompt = node.prompt_template.clone();
 
@@ -126,7 +136,7 @@ async fn run_node(
 
         // --- Monta body da requisição ---
         let body = serde_json::json!({
-            "model": node.model,
+            "model": resolved_model,
             "messages": [{"role": "user", "content": prompt}],
             "stream": false,
             "temperature": 0.7,
@@ -165,6 +175,7 @@ async fn run_node(
                     status: "success".to_string(),
                     output: Some(content),
                     error: None,
+                    model_used: Some(resolved_model.clone()),
                 });
             }
             Err(err) => {
@@ -180,6 +191,7 @@ async fn run_node(
                             max_retries + 1,
                             err
                         )),
+                        model_used: Some(resolved_model.clone()),
                     });
                 }
 
@@ -191,6 +203,7 @@ async fn run_node(
                             status: "stopped".to_string(),
                             output: None,
                             error: Some(err),
+                            model_used: Some(resolved_model.clone()),
                         });
                     }
                     "adjust_prompt" => {

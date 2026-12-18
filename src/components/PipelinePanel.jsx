@@ -10,7 +10,7 @@ const PIPELINE_PRESETS = {
       {
         id: 'orchestrator',
         role: 'orchestrator',
-        model: 'deepseek/deepseek-chat:free',
+        model: 'auto:free',
         prompt_template:
           'Break down the user goal into a clear, concise prompt for the worker. Goal: {{user_goal}}',
         next: 'worker',
@@ -18,14 +18,14 @@ const PIPELINE_PRESETS = {
       {
         id: 'worker',
         role: 'worker',
-        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+        model: 'auto:free',
         prompt_template: 'Execute the following task accurately: {{orchestrator_output}}',
         next: 'verifier',
       },
       {
         id: 'verifier',
         role: 'verifier',
-        model: 'deepseek/deepseek-chat:free',
+        model: 'auto:free',
         prompt_template:
           'Verify the worker output against the original goal. If issues exist, adjust the prompt and request a retry; otherwise approve. Goal: {{user_goal}} | Output: {{worker_output}}',
         on_pass: 'end',
@@ -41,14 +41,14 @@ const PIPELINE_PRESETS = {
       {
         id: 'drafter',
         role: 'worker',
-        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+        model: 'auto:free',
         prompt_template: 'Write a clear draft response for: {{user_goal}}',
         next: 'reviewer',
       },
       {
         id: 'reviewer',
         role: 'verifier',
-        model: 'deepseek/deepseek-chat:free',
+        model: 'auto:free',
         prompt_template:
           'Review the draft for accuracy, clarity, and completeness. Draft: {{drafter_output}}',
         on_pass: 'end',
@@ -64,7 +64,7 @@ const PIPELINE_PRESETS = {
       {
         id: 'single',
         role: 'worker',
-        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+        model: 'auto:free',
         prompt_template: '{{user_goal}}',
         next: 'end',
       },
@@ -75,7 +75,7 @@ const PIPELINE_PRESETS = {
 const VALID_ROLES = ['orchestrator', 'worker', 'verifier'];
 const VALID_ON_FAIL = ['adjust_prompt', 'retry', 'stop'];
 
-export default function PipelinePanel({ isOpen = true, onClose, t, contexto = null }) {
+export default function PipelinePanel({ isOpen = true, onClose, t, contexto = null, models = [], onRefreshModels = null }) {
   const [pipelineJson, setPipelineJson] = useState(() =>
     JSON.stringify(PIPELINE_PRESETS.orchestratorWorkerVerifier, null, 2)
   );
@@ -251,6 +251,50 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
         </div>
       </section>
 
+      {models.length > 0 && (
+        <section className="pipeline-model-selects">
+          <label>{t('pipelineModelQuickSelect')}</label>
+          {(() => {
+            try {
+              const parsed = JSON.parse(pipelineJson);
+              if (!parsed.nodes) return null;
+              const freeModels = models.filter(m => m.is_free);
+              return parsed.nodes.map((node, idx) => (
+                <div key={node.id || idx} className="pipeline-node-model-select">
+                  <span className="pipeline-node-label">{node.id || `${t('pipelineNode')} ${idx + 1}`}</span>
+                  <select
+                    value={node.model || 'auto:free'}
+                    onChange={(e) => {
+                      const newVal = e.target.value;
+                      try {
+                        const p = JSON.parse(pipelineJson);
+                        if (p.nodes[idx]) {
+                          p.nodes[idx].model = newVal;
+                          setPipelineJson(JSON.stringify(p, null, 2));
+                        }
+                      } catch (_) {}
+                    }}
+                    disabled={executing}
+                  >
+                    <option value="auto:free">{t('pipelineModelAutoFree')}</option>
+                    {freeModels.map(m => (
+                      <option key={m.id} value={m.id}>{m.name}</option>
+                    ))}
+                  </select>
+                </div>
+              ));
+            } catch (_) {
+              return null;
+            }
+          })()}
+          {onRefreshModels && (
+            <button type="button" className="model-refresh-btn-small" onClick={onRefreshModels} title={t('modelRefreshTooltip')}>
+              🔄
+            </button>
+          )}
+        </section>
+      )}
+
       <section className="pipeline-editor">
         <label htmlFor="pipeline-json-textarea">{t('pipelineEditorLabel')}</label>
         <textarea
@@ -313,6 +357,11 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
                   {t('pipelineStepStatus')}: {step.status}
                 </span>
               </div>
+              {step.model_used && (
+                <div className="pipeline-step-model">
+                  {t('pipelineModelUsed')}: <code>{step.model_used}</code>
+                </div>
+              )}
               {step.output && <pre className="pipeline-step-output">{step.output}</pre>}
               {step.error && <pre className="pipeline-step-error">{step.error}</pre>}
             </div>

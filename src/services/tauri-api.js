@@ -72,6 +72,15 @@ export async function chatCompletion({ messages, model, temperature, max_tokens 
   });
 }
 
+/**
+ * Busca catálogo de modelos OpenRouter (com cache no backend)
+ * @param {boolean} [forceRefresh=false] - Se true, ignora cache
+ * @returns {Promise<Array<{id: string, name: string, context_length: number|null, is_free: boolean, prompt_price: string|null, completion_price: string|null}>>}
+ */
+export async function fetchOpenRouterModels(forceRefresh = false) {
+  return safeInvoke('fetch_openrouter_models', { forceRefresh });
+}
+
 // ===== OPERAÇÕES DE ARQUIVO =====
 
 /**

@@ -5,7 +5,7 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/SettingsPanel.css';
 import { loadSettings, saveSettings } from '../services/storage.js';
-import { AVAILABLE_MODELS, DEFAULT_MODEL } from '../services/openrouter.js';
+import { DEFAULT_MODEL } from '../services/openrouter.js';
 import { useI18n } from '../hooks/useI18n.js';
 
 /**
@@ -14,8 +14,9 @@ import { useI18n } from '../hooks/useI18n.js';
  * @param {Function} props.onClose
  * @param {string} props.currentModel
  * @param {Function} props.onModelChange
+ * @param {Array} [props.models] - Catálogo de modelos (opcional)
  */
-export default function SettingsPanel({ isOpen, onClose, currentModel, onModelChange }) {
+export default function SettingsPanel({ isOpen, onClose, currentModel, onModelChange, models = [] }) {
   const { t, locale, setLocale, availableLocales } = useI18n();
   const [settings, setSettings] = useState({
     theme: 'system',
@@ -59,7 +60,7 @@ export default function SettingsPanel({ isOpen, onClose, currentModel, onModelCh
             value={localModel}
             onChange={(e) => handleModelChange(e.target.value)}
           >
-            {AVAILABLE_MODELS.map((model) => (
+            {models.map((model) => (
               <option key={model.id} value={model.id}>
                 {model.name} {model.id === DEFAULT_MODEL && '(padrão)'}
               </option>

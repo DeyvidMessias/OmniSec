@@ -10,25 +10,28 @@
 
 import { 
   chatCompletion, 
-  readContext 
+  readContext,
+  fetchOpenRouterModels 
 } from './tauri-api.js';
 
 /**
- * Modelo padrão
+ * Modelo padrão (fallback caso catálogo falhe)
  */
 export const DEFAULT_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b:free';
 
 /**
- * Modelos disponíveis (pode ser expandido ou carregado dinamicamente)
+ * Busca catálogo de modelos do backend (com cache)
+ * @param {boolean} [forceRefresh=false]
+ * @returns {Promise<Array>}
  */
-export const AVAILABLE_MODELS = [
-  { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', name: 'Nemotron 3 Ultra (Free)' },
-  { id: 'openai/gpt-4o', name: 'GPT-4o' },
-  { id: 'openai/gpt-4o-mini', name: 'GPT-4o Mini' },
-  { id: 'anthropic/claude-3.5-sonnet', name: 'Claude 3.5 Sonnet' },
-  { id: 'google/gemini-pro-1.5', name: 'Gemini Pro 1.5' },
-  { id: 'meta-llama/llama-3.1-405b', name: 'Llama 3.1 405B' },
-];
+export async function loadModelCatalog(forceRefresh = false) {
+  try {
+    return await fetchOpenRouterModels(forceRefresh);
+  } catch (error) {
+    console.warn('[OpenRouter] Falha ao carregar catálogo:', error);
+    return [];
+  }
+}
 
 /**
  * Formata mensagens para o formato OpenRouter
@@ -140,19 +143,23 @@ export async function sendMessageStream({
 }
 
 /**
- * Valida se um modelo está disponível
+ * Valida se um modelo está disponível (busca na lista fornecida)
  * @param {string} modelId
+ * @param {Array} [models] - Lista de modelos do catálogo (opcional, fallback true)
  * @returns {boolean}
  */
-export function isModelAvailable(modelId) {
-  return AVAILABLE_MODELS.some(m => m.id === modelId);
+export function isModelAvailable(modelId, models = null) {
+  if (!models) return true; // liberal se não tem lista
+  return models.some(m => m.id === modelId);
 }
 
 /**
- * Obtém informações de um modelo
+ * Obtém informações de um modelo (busca na lista fornecida)
  * @param {string} modelId
+ * @param {Array} [models] - Lista de modelos do catálogo
  * @returns {Object|null}
  */
-export function getModelInfo(modelId) {
-  return AVAILABLE_MODELS.find(m => m.id === modelId) || null;
+export function getModelInfo(modelId, models = null) {
+  if (!models) return null;
+  return models.find(m => m.id === modelId) || null;
 }

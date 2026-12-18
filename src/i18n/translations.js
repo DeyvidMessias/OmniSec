@@ -102,6 +102,10 @@ export const translations = {
     pipelineConclusionSuccess: 'Pipeline concluído com sucesso',
     pipelineConclusionError: 'Pipeline concluído com erros',
     pipelineResultLabel: 'Resultados',
+    pipelineModelQuickSelect: 'Modelo por nó',
+    pipelineModelAutoFree: 'Auto (gratuito)',
+    pipelineModelUsed: 'Modelo usado',
+    pipelineNode: 'Nó',
     
     // Error Toast
     errorPrefix: 'Erro: ',
@@ -109,6 +113,13 @@ export const translations = {
     
     // Model Selector
     modelSelectorAriaLabel: 'Selecionar modelo',
+    modelRefreshBtn: 'Atualizar catálogo',
+    modelRefreshTooltip: 'Forçar atualização do catálogo de modelos',
+    modelShowPaid: 'Mostrar pagos',
+    modelFreeGroup: 'Gratuitos',
+    modelPaidGroup: 'Pagos',
+    modelLoading: 'Carregando modelos...',
+    modelLoadError: 'Nenhum modelo disponível',
     
     // Message Bubble
     roleUser: 'Você',
@@ -209,6 +220,10 @@ export const translations = {
     pipelineConclusionSuccess: 'Pipeline completed successfully',
     pipelineConclusionError: 'Pipeline completed with errors',
     pipelineResultLabel: 'Results',
+    pipelineModelQuickSelect: 'Model per node',
+    pipelineModelAutoFree: 'Auto (free)',
+    pipelineModelUsed: 'Model used',
+    pipelineNode: 'Node',
     
     // Error Toast
     errorPrefix: 'Error: ',
@@ -216,6 +231,13 @@ export const translations = {
     
     // Model Selector
     modelSelectorAriaLabel: 'Select model',
+    modelRefreshBtn: 'Refresh catalog',
+    modelRefreshTooltip: 'Force refresh model catalog',
+    modelShowPaid: 'Show paid',
+    modelFreeGroup: 'Free',
+    modelPaidGroup: 'Paid',
+    modelLoading: 'Loading models...',
+    modelLoadError: 'No models available',
     
     // Message Bubble
     roleUser: 'You',
