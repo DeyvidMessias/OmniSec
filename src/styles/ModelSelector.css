@@ -1,0 +1,43 @@
+/**
+ * ModelSelector Styles
+ */
+
+.model-selector {
+  display: inline-flex;
+  align-items: center;
+}
+
+.model-select {
+  appearance: none;
+  background: var(--surface-color, #1e1e2e);
+  border: 1px solid var(--border-color, #333);
+  border-radius: 8px;
+  color: var(--text-primary, #e4e4e7);
+  padding: 8px 32px 8px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.model-select:hover:not(:disabled) {
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.model-select:focus {
+  outline: none;
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px var(--primary-focus, rgba(59, 130, 246, 0.2));
+}
+
+.model-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.model-select option {
+  background: var(--surface-color, #1e1e2e);
+  color: var(--text-primary, #e4e4e7);
+}

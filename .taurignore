@@ -1,0 +1,7 @@
+# Ignore context file changes to prevent Tauri dev restart
+contexto.txt
+**/contexto.txt
+
+# Ignore Vite/build output
+dist/
+node_modules/

@@ -1,0 +1,5 @@
+# Ambiente do Projeto
+- Sistema Operacional: Windows 11
+- Terminal padrão: PowerShell (não use sintaxe Bash/Linux como `timeout`, `sleep`, `pkill`, `|| true` ou `&` para background)
+- Sempre use equivalentes nativos do PowerShell (`Start-Sleep`, `Stop-Process`, `curl.exe`, etc.)
+- Nunca altere ou exponha o conteúdo de `.env`, `.env.example`, `.gitignore` ou `contexto.txt`.

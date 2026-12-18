@@ -1,0 +1,49 @@
+body: JSON.stringify({
+        model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+        messages: [
+          {
+            role: "system",
+            content: `Você é o assistente técnico do projeto OmniSec.
+Stack: Rust, Tauri e React.
+Regras:
+- Seja direto e técnico.
+- Priorize segurança (nunca exponha chaves no frontend).`
+          },
+          { role: "user", content: userInput }
+        ]
+      })
+      import fs from 'fs';
+
+// Dentro da função chat(), antes do fetch:
+const fixedContext = fs.readFileSync('./contexto.txt', 'utf-8');
+
+// E no body:
+messages: [
+  { role: "system", content: fixedContext },
+  { role: "user", content: userInput }
+]
+// Dentro do try, depois de receber 'firstReply':
+const reviewResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+    "HTTP-Referer": "https://omnisec-project",
+    "X-Title": "OmniSec",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+    messages: [
+      { role: "system", content: fixedContext },
+      { role: "user", content: userInput },
+      { role: "assistant", content: firstReply },
+      {
+        role: "user",
+        content: "Revise criticamente a sua resposta anterior contra TODOS os requisitos do projeto OmniSec. Aponte o que ficou incompleto, com risco de erro ou fora do padrão e reescreva a versão corrigida e completa."
+      }
+    ]
+  })
+});
+
+const reviewData = await reviewResponse.json();
+console.log('\nAI (Versão Revisada):\n', reviewData.choices[0].message.content);
