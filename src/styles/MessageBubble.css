@@ -78,11 +78,71 @@
   51%, 100% { opacity: 0; }
 }
 
-/* Dark theme variables (fallback) */
-:root {
-  --primary-color: #3b82f6;
-  --surface-color: #1e1e2e;
-  --text-primary: #e4e4e7;
-  --text-muted: #888;
-  --border-color: #333;
+/* ─── Markdown dentro de mensagens do assistant ─── */
+.message-bubble.assistant .message-content h3,
+.message-bubble.assistant .message-content h4 {
+  margin: 12px 0 6px;
+  color: var(--text-primary);
+}
+.message-bubble.assistant .message-content h3 { font-size: 1.1rem; }
+.message-bubble.assistant .message-content h4 { font-size: 1rem; }
+.message-bubble.assistant .message-content h5 { font-size: 0.95rem; }
+.message-bubble.assistant .message-content strong { font-weight: 700; }
+.message-bubble.assistant .message-content em { font-style: italic; }
+.message-bubble.assistant .message-content ul,
+.message-bubble.assistant .message-content ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.message-bubble.assistant .message-content li { margin-bottom: 4px; }
+.message-bubble.assistant .message-content hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 12px 0;
+}
+.message-bubble.assistant .message-content blockquote {
+  border-left: 3px solid var(--primary-color);
+  padding-left: 12px;
+  margin: 8px 0;
+  color: var(--text-muted);
+}
+.message-bubble.assistant .message-content a {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+.message-bubble.assistant .message-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+.message-bubble.assistant .message-content th,
+.message-bubble.assistant .message-content td {
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  text-align: left;
+}
+.message-bubble.assistant .message-content th {
+  background: var(--surface-alt);
+  font-weight: 600;
+}
+.message-bubble.assistant .message-content code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+.message-bubble.assistant .message-content pre {
+  background: var(--code-bg);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.message-bubble.assistant .message-content pre code {
+  background: none;
+  padding: 0;
+}
+.message-bubble.assistant .table-wrapper {
+  overflow-x: auto;
 }

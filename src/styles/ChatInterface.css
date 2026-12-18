@@ -404,14 +404,43 @@
   transform: none;
 }
 
-/* Dark theme variables */
+/* ════════════════════════════════════════════
+   Design Tokens (CSS Custom Properties)
+   Tema escuro padrão do OmniSec.
+   Reutilize estas variáveis em todos os componentes.
+   ════════════════════════════════════════════ */
 :root {
+  /* Superfícies */
   --bg-color: #18181b;
   --surface-color: #1e1e2e;
+  --surface-alt: #252535;
+  --card-bg: #1e1e2e;
+
+  /* Bordas */
+  --border-color: #333;
+  --border-light: #2a2a3a;
+
+  /* Textos */
+  --text-primary: #e4e4e7;
+  --text-muted: #888;
+  --text-dim: #666;
+
+  /* Acento principal (azul) */
   --primary-color: #3b82f6;
   --primary-hover: #2563eb;
   --primary-focus: rgba(59, 130, 246, 0.2);
-  --text-primary: #e4e4e7;
-  --text-muted: #888;
-  --border-color: #333;
+
+  /* Estados */
+  --success-color: #22c55e;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+
+  /* Código / Inputs */
+  --code-bg: #1a1a2e;
+  --input-bg: #252535;
+
+  /* Bordas arredondadas */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }

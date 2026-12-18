@@ -5,6 +5,8 @@
  */
 
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useI18n } from '../hooks/useI18n.js';
 import '../styles/MessageBubble.css';
 
@@ -30,12 +32,25 @@ export default function MessageBubble({ message, isStreaming = false }) {
         <span className="message-time">{formatTime(timestamp)}</span>
       </div>
       <div className="message-content">
-        {content.split('\n').map((line, i) => (
-          <React.Fragment key={i}>
-            {line}
-            {i < content.split('\n').length - 1 && <br />}
-          </React.Fragment>
-        ))}
+        {isUser ? (
+          content.split('\n').map((line, i) => (
+            <React.Fragment key={i}>
+              {line}
+              {i < content.split('\n').length - 1 && <br />}
+            </React.Fragment>
+          ))
+        ) : (
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              table: ({node, ...props}) => (
+                <div className="table-wrapper"><table {...props} /></div>
+              ),
+            }}
+          >
+            {content}
+          </ReactMarkdown>
+        )}
         {isStreaming && <span className="cursor">▌</span>}
       </div>
     </div>

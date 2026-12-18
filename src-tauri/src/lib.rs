@@ -16,7 +16,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             // Comando de exemplo (legacy)
-            greet,
+            execute_pipeline,
             // OpenRouter API
             chat_completion,
             // Operações de arquivo seguras

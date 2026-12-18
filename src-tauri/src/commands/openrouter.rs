@@ -56,7 +56,7 @@ fn get_api_key() -> Result<String, String> {
 }
 
 /// Faz a requisição HTTP para OpenRouter com retry básico
-async fn request_openrouter(
+pub async fn request_openrouter(
     client: &reqwest::Client,
     request_body: serde_json::Value,
 ) -> Result<reqwest::Response, String> {

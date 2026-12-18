@@ -1,5 +1,27 @@
-# Ambiente do Projeto
+# Ambiente do Projeto (OmniSec)
 - Sistema Operacional: Windows 11
-- Terminal padrão: PowerShell (não use sintaxe Bash/Linux como `timeout`, `sleep`, `pkill`, `|| true` ou `&` para background)
-- Sempre use equivalentes nativos do PowerShell (`Start-Sleep`, `Stop-Process`, `curl.exe`, etc.)
-- Nunca altere ou exponha o conteúdo de `.env`, `.env.example`, `.gitignore` ou `contexto.txt`.
+- Stack: Tauri v2 + Rust (`src-tauri/`) + React/Vite JS (`src/`) + OpenRouter API
+- Terminal padrão: PowerShell nativo (NUNCA use sintaxe Bash/Linux como `ls -la`, `timeout`, `sleep`, `pkill`, `|| true`, `&&`, `&` para background ou heredoc `<<EOF`).
+- Sempre use equivalentes nativos do PowerShell (`Get-ChildItem`, `Get-Content`, `Start-Sleep`, `Stop-Process`, `curl.exe`, `git status`, etc.).
+
+# Segurança e Arquivos Protegidos
+- NUNCA altere, leia em voz alta ou exponha o conteúdo de `.env`, `.env.example`, `.gitignore`, `.taurignore` ou `contexto.txt` (a menos que a tarefa peça explicitamente).
+- NUNCA execute `Remove-Item -Force` em arquivos dentro de `src/` ou `src-tauri/`.
+- NUNCA crie arquivos temporários (`*.new`, `*.bak`, `write-*.js` ou scripts soltos na raiz).
+
+# Edição de Arquivos (Anti-Loop e Anti-Alucinação)
+- NUNCA use o terminal (`Set-Content`, `Out-File`, `echo`, `>`, `cat`) para criar ou editar arquivos de código.
+- Use EXCLUSIVAMENTE as ferramentas nativas de edição/escrita de arquivo (`write_to_file` / `replace_in_file`).
+- NUNCA grave arquivos com texto placeholder (`// placeholder`, `// content`). Escreva o código real completo ou pare e pergunte.
+- Antes de editar qualquer arquivo existente, LEIA o arquivo primeiro.
+- Se um comando ou edição falhar **2 vezes seguidas**, PARE imediatamente, mostre o erro exato e aguarde instrução (não entre em loop).
+
+# Escopo e Padrões do OmniSec
+- Altere APENAS os arquivos pedidos na tarefa atual — não refatore, não "limpe" e não faça mudanças fora do escopo.
+- **i18n obrigatório:** todo texto visível na UI deve usar `t('chave')` com traduções adicionadas em `src/i18n/translations.js` (PT-BR e EN-US). Nunca deixe texto hardcoded em componentes.
+- **Não reiniciar o dev server:** arquivos de dados editáveis em runtime (como `contexto.txt` e futuros JSONs de pipeline) devem ficar ignorados no `.taurignore` e no `vite.config.js`.
+
+# Validação Final
+- Ao concluir alterações no frontend, rode `npm run build`.
+- Ao concluir alterações no backend Rust, rode `cargo check`.
+- Na resposta final, liste exatamente os arquivos criados e alterados (e eventuais erros reais, sem mascarar).

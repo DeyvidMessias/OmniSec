@@ -6,10 +6,12 @@ import React, { useRef, useEffect, useState } from 'react';
 import MessageBubble from './MessageBubble.jsx';
 import ModelSelector from './ModelSelector.jsx';
 import SettingsPanel from './SettingsPanel.jsx';
+import PipelinePanel from './PipelinePanel.jsx';
 import { useChat } from '../hooks/useChat.js';
 import { useOpenRouter } from '../hooks/useOpenRouter.js';
 import { useI18n } from '../hooks/useI18n.js';
 import '../styles/ChatInterface.css';
+import '../styles/PipelinePanel.css';
 
 /**
  * Interface principal de chat
@@ -31,6 +33,7 @@ export default function ChatInterface() {
   const { models, context, loadingContext, refreshContext } = useOpenRouter();
   const [showSettings, setShowSettings] = useState(false);
   const [showContext, setShowContext] = useState(false);
+  const [showPipeline, setShowPipeline] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [contextEditValue, setContextEditValue] = useState('');
   const [contextEditing, setContextEditing] = useState(false);
@@ -132,6 +135,13 @@ export default function ChatInterface() {
           </button>
           <button
             className="icon-btn"
+            onClick={() => setShowPipeline(!showPipeline)}
+            title={t('pipelineTooltip')}
+          >
+            🔀
+          </button>
+          <button
+            className="icon-btn"
             onClick={() => setShowSettings(true)}
             title={t('settingsTooltip')}
           >
@@ -213,6 +223,10 @@ export default function ChatInterface() {
             )}
           </div>
         </div>
+      )}
+
+      {showPipeline && (
+        <PipelinePanel onClose={() => setShowPipeline(false)} t={t} contexto={context} />
       )}
 
       <div className="messages-area" role="log" aria-live="polite">

@@ -3,10 +3,12 @@
 
 pub mod greet;
 pub mod openrouter;
+pub mod execute_pipeline;
 pub mod file_ops;
 pub mod persistence;
 
 // Re-export para uso conveniente no lib.rs
+pub use execute_pipeline::execute_pipeline;
 pub use greet::greet;
 pub use openrouter::chat_completion;
 pub use file_ops::{read_context, save_context, read_file_safe, validate_path, list_directory};
