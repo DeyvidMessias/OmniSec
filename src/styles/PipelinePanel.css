@@ -5,27 +5,9 @@
 
 /* ─── Container principal ─── */
 .pipeline-panel {
-  background: var(--surface-color, #1e1e2e);
-  border-bottom: 1px solid var(--border-color, #333);
-  padding: 16px 20px;
-  flex-shrink: 0;
-  animation: slideDown 0.2s ease;
-  max-height: 75vh;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.pipeline-panel::-webkit-scrollbar {
-  width: 6px;
-}
-.pipeline-panel::-webkit-scrollbar-track {
-  background: transparent;
-}
-.pipeline-panel::-webkit-scrollbar-thumb {
-  background: var(--border-color, #333);
-  border-radius: 3px;
 }
 
 /* ─── Header ─── */

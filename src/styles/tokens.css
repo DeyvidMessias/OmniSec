@@ -1,0 +1,68 @@
+/**
+ * OmniSec Design Tokens
+ * Linear-inspired dark theme.
+ *
+ * Background surfaces: three depths (sidebar < canvas < elevated cards).
+ * Borders: 1px solid with a low-contrast color.
+ * Text: primary (near-white) and muted (grey).
+ */
+
+:root {
+  /* ── Surfaces ── */
+  --bg-sidebar:       #0F1012;
+  --bg-canvas:        #121316;
+  --bg-elevated:      #181A1F;
+
+  /* ── Borders ── */
+  --border:           #24262C;
+  --border-subtle:    #1E2025;
+
+  /* ── Text ── */
+  --text:             #E6E8EC;
+  --text-muted:       #8A8F98;
+  --text-dim:         #5C5F66;
+
+  /* ── Accent ── */
+  --accent:           #6C8AFF;
+  --accent-hover:     #8BA2FF;
+  --accent-muted:     rgba(108, 138, 255, 0.12);
+
+  /* ── States ── */
+  --success:          #2ED573;
+  --error:            #E65A5A;
+  --warning:          #F0B429;
+
+  /* ── Radius ── */
+  --radius-sm:        4px;
+  --radius-md:        6px;
+  --radius-lg:        10px;
+
+  /* ── Transitions ── */
+  --ease-fast:        120ms ease;
+
+  /* ── Spacing ── */
+  --sidebar-width:    220px;
+  --topbar-height:    44px;
+
+  /* ── Legacy aliases (backwards compat) ── */
+  --bg-color:         var(--bg-canvas);
+  --surface-color:    var(--bg-elevated);
+  --surface-alt:      var(--bg-elevated);
+  --card-bg:          var(--bg-elevated);
+  --border-color:     var(--border);
+  --border-light:     var(--border-subtle);
+  --text-primary:     var(--text);
+  --text-muted:       var(--text-muted);
+  --text-dim:         var(--text-dim);
+  --primary-color:    var(--accent);
+  --primary-hover:    var(--accent-hover);
+  --primary-focus:    var(--accent-muted);
+  --success-color:    var(--success);
+  --error-color:      var(--error);
+  --warning-color:    var(--warning);
+  --code-bg:          var(--bg-elevated);
+  --input-bg:         var(--bg-elevated);
+  --radius-sm:        var(--radius-sm);
+  --radius-md:        var(--radius-md);
+  --radius-lg:        var(--radius-lg);
+}

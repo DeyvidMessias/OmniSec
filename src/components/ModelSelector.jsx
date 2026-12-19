@@ -1,23 +1,25 @@
 /**
- * ModelSelector - Seletor de modelo OpenRouter com catálogo dinâmico
- * 
- * Separa modelos gratuitos e pagos, com toggle e botão de refresh.
+ * ModelSelector - Compact model picker with free/paid toggle.
+ *
+ * When `compact` is true, it renders a smaller control suitable for the topbar.
  */
 
 import React, { useState } from 'react';
 import { useI18n } from '../hooks/useI18n.js';
+import { RefreshCw, Loader2 } from 'lucide-react';
 import '../styles/ModelSelector.css';
 
 /**
  * @param {Object} props
- * @param {Array} props.models - Lista de modelos { id, name, is_free }
- * @param {string} props.selectedModel - ID do modelo selecionado
- * @param {Function} props.onSelect - Callback(modelId)
- * @param {Function} props.onRefresh - Callback() para forçar refresh
+ * @param {Array} props.models
+ * @param {string} props.selectedModel
+ * @param {Function} props.onSelect
+ * @param {Function} props.onRefresh
  * @param {boolean} [props.loadingModels=false]
  * @param {boolean} [props.disabled]
+ * @param {boolean} [props.compact=false]
  */
-export default function ModelSelector({ models, selectedModel, onSelect, onRefresh, loadingModels = false, disabled = false }) {
+export default function ModelSelector({ models, selectedModel, onSelect, onRefresh, loadingModels = false, disabled = false, compact = false }) {
   const { t } = useI18n();
   const [showPaid, setShowPaid] = useState(false);
 
@@ -25,7 +27,7 @@ export default function ModelSelector({ models, selectedModel, onSelect, onRefre
   const paidModels = models.filter(m => !m.is_free);
 
   return (
-    <div className="model-selector">
+    <div className={`model-selector${compact ? ' model-selector--compact' : ''}`}>
       <select
         className="model-select"
         value={selectedModel}
@@ -58,7 +60,7 @@ export default function ModelSelector({ models, selectedModel, onSelect, onRefre
           </optgroup>
         )}
       </select>
-      {paidModels.length > 0 && (
+      {!compact && paidModels.length > 0 && (
         <label className="model-show-paid-label" title={t('modelShowPaid')}>
           <input
             type="checkbox"
@@ -77,7 +79,11 @@ export default function ModelSelector({ models, selectedModel, onSelect, onRefre
         title={t('modelRefreshTooltip')}
         aria-label={t('modelRefreshBtn')}
       >
-        {loadingModels ? '⏳' : '🔄'}
+        {loadingModels ? (
+          <Loader2 size={14} strokeWidth={1.6} className="spin" />
+        ) : (
+          <RefreshCw size={14} strokeWidth={1.6} />
+        )}
       </button>
     </div>
   );

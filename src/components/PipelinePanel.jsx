@@ -1,6 +1,22 @@
-﻿import { useCallback, useState } from 'react';
+/**
+ * PipelinePanel - Pipeline editor, presets, validation and execution.
+ * Renders as a full-page view inside the 3-zone shell.
+ */
+
+import { useCallback, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import { useI18n } from '../hooks/useI18n.js';
 import '../styles/PipelinePanel.css';
+import {
+  Workflow,
+  X,
+  Target,
+  Cog,
+  CircleCheck,
+  Check,
+  AlertCircle,
+  RefreshCw,
+} from 'lucide-react';
 
 const PIPELINE_PRESETS = {
   orchestratorWorkerVerifier: {
@@ -75,7 +91,8 @@ const PIPELINE_PRESETS = {
 const VALID_ROLES = ['orchestrator', 'worker', 'verifier'];
 const VALID_ON_FAIL = ['adjust_prompt', 'retry', 'stop'];
 
-export default function PipelinePanel({ isOpen = true, onClose, t, contexto = null, models = [], onRefreshModels = null }) {
+export default function PipelinePanel({ isOpen = true, onClose, t: _t, contexto = null, models = [], onRefreshModels = null, onPipelineComplete }) {
+  const { t } = useI18n();
   const [pipelineJson, setPipelineJson] = useState(() =>
     JSON.stringify(PIPELINE_PRESETS.orchestratorWorkerVerifier, null, 2)
   );
@@ -161,6 +178,7 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
         contexto: contexto,
       });
       setExecutionResult(result);
+      onPipelineComplete?.(userGoal.trim(), result);
     } catch (err) {
       setExecutionError(err?.message || String(err));
     } finally {
@@ -171,33 +189,25 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
   if (!isOpen) return null;
 
   return (
-    <aside className="pipeline-panel">
-      <div className="pipeline-header">
-        <span>{t('pipelineTitle')}</span>
-        <button
-          type="button"
-          className="pipeline-close-btn"
-          onClick={onClose}
-          title={t('pipelineClose')}
-          aria-label={t('pipelineClose')}
-        >
-          ✕
-        </button>
+    <div className="pipeline-panel">
+      <div className="view-header">
+        <Workflow size={16} strokeWidth={1.6} />
+        <h2>{t('pipelineTitle')}</h2>
       </div>
 
       <section className="pipeline-guide">
         <h4>{t('pipelineGuideTitle')}</h4>
         <div className="pipeline-roles">
           <div className="pipeline-role">
-            <strong>🎯 {t('pipelineRoleOrchestratorTitle')}</strong>
+            <strong><Target size={14} strokeWidth={1.6} /> {t('pipelineRoleOrchestratorTitle')}</strong>
             <p>{t('pipelineGuideOrchestrator')}</p>
           </div>
           <div className="pipeline-role">
-            <strong>⚙️ {t('pipelineRoleWorkerTitle')}</strong>
+            <strong><Cog size={14} strokeWidth={1.6} /> {t('pipelineRoleWorkerTitle')}</strong>
             <p>{t('pipelineGuideWorker')}</p>
           </div>
           <div className="pipeline-role">
-            <strong>✅ {t('pipelineRoleVerifierTitle')}</strong>
+            <strong><CircleCheck size={14} strokeWidth={1.6} /> {t('pipelineRoleVerifierTitle')}</strong>
             <p>{t('pipelineGuideVerifier')}</p>
           </div>
         </div>
@@ -289,7 +299,7 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
           })()}
           {onRefreshModels && (
             <button type="button" className="model-refresh-btn-small" onClick={onRefreshModels} title={t('modelRefreshTooltip')}>
-              🔄
+              <RefreshCw size={14} strokeWidth={1.6} />
             </button>
           )}
         </section>
@@ -318,10 +328,10 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
         </button>
 
         {validationStatus === 'valid' && (
-          <span className="validation-success">✓ {validationMessage}</span>
+          <span className="pipeline-valid-badge"><Check size={14} strokeWidth={1.6} /> {validationMessage}</span>
         )}
         {validationStatus === 'error' && (
-          <span className="validation-error">✗ {validationMessage}</span>
+          <span className="pipeline-error-badge"><AlertCircle size={14} strokeWidth={1.6} /> {validationMessage}</span>
         )}
       </div>
 
@@ -376,9 +386,9 @@ export default function PipelinePanel({ isOpen = true, onClose, t, contexto = nu
 
       {executionError && (
         <div className="pipeline-execution-error">
-          ✗ {t('errorPrefix')}{executionError}
+          <AlertCircle size={14} strokeWidth={1.6} /> {t('errorPrefix')}{executionError}
         </div>
       )}
-    </aside>
+    </div>
   );
 }

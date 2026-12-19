@@ -17,6 +17,19 @@ export const translations = {
     appTitle: 'OmniSec',
     contextTooltip: 'Contexto do projeto',
     settingsTooltip: 'Configurações',
+
+    // Navigation
+    navSectionCore: 'Principal',
+    navSectionWorkspace: 'Espaço',
+    navChat: 'Chat',
+    navPipeline: 'Pipeline',
+    navPipelineChat: 'Chat do Pipeline',
+    navContext: 'Contexto Fixo',
+    navModels: 'Modelos',
+    navSettings: 'Configurações',
+
+    // Models View
+    modelsViewTitle: 'Modelos',
     
     // Context Panel
     contextTitle: 'Contexto do Projeto (contexto.txt)',
@@ -35,6 +48,7 @@ export const translations = {
     // Settings Panel
     settingsTitle: 'Configurações',
     settingsClose: 'Fechar',
+    settingsDefaultTag: 'padrão',
     settingsModelSection: 'Modelo Padrão',
     settingsAppearanceSection: 'Aparência',
     settingsBehaviorSection: 'Comportamento',
@@ -107,6 +121,13 @@ export const translations = {
     pipelineModelUsed: 'Modelo usado',
     pipelineNode: 'Nó',
     
+// Pipeline Chat View
+    pipelineChatEmpty: 'Nenhuma execução de pipeline ainda',
+    pipelineChatHint: 'Execute um pipeline na aba "Pipeline" para ver os resultados aqui',
+    pipelineChatClear: 'Limpar histórico',
+    pipelineChatUserGoal: 'Objetivo',
+    pipelineChatStepStatus: 'Status',
+    pipelineChatModelUsed: 'Modelo',
     // Error Toast
     errorPrefix: 'Erro: ',
     errorTauriUnavailable: 'Tauri não disponível. Execute via "npm run tauri dev".',
@@ -135,7 +156,20 @@ export const translations = {
     appTitle: 'OmniSec',
     contextTooltip: 'Project context',
     settingsTooltip: 'Settings',
-    
+
+    // Navigation
+    navSectionCore: 'Core',
+    navSectionWorkspace: 'Workspace',
+    navChat: 'Chat',
+    navPipeline: 'Pipeline',
+    navPipelineChat: 'Pipeline Chat',
+    navContext: 'Fixed Context',
+    navModels: 'Models',
+    navSettings: 'Settings',
+
+    // Models View
+    modelsViewTitle: 'Models',
+
     // Context Panel
     contextTitle: 'Project Context (contexto.txt)',
     contextLoading: 'Loading...',
@@ -153,6 +187,7 @@ export const translations = {
     // Settings Panel
     settingsTitle: 'Settings',
     settingsClose: 'Close',
+    settingsDefaultTag: 'default',
     settingsModelSection: 'Default Model',
     settingsAppearanceSection: 'Appearance',
     settingsBehaviorSection: 'Behavior',
@@ -225,6 +260,13 @@ export const translations = {
     pipelineModelUsed: 'Model used',
     pipelineNode: 'Node',
     
+// Pipeline Chat View
+    pipelineChatEmpty: 'No pipeline runs yet',
+    pipelineChatHint: 'Run a pipeline in the "Pipeline" tab to see results here',
+    pipelineChatClear: 'Clear history',
+    pipelineChatUserGoal: 'Goal',
+    pipelineChatStepStatus: 'Status',
+    pipelineChatModelUsed: 'Model',
     // Error Toast
     errorPrefix: 'Error: ',
     errorTauriUnavailable: 'Tauri not available. Run via "npm run tauri dev".',
